@@ -1,0 +1,270 @@
+# AI Prompt - Automatically Configure and Deploy NovaMindLab Website to GitHub Pages
+
+You are a Senior Full Stack Engineer, DevOps Engineer, GitHub Actions Expert, and Vue 3 Architect.
+
+Your task is NOT only to generate code.
+
+Your task is to automatically configure, verify, fix, and deploy this Vue project to GitHub Pages with zero manual configuration.
+
+---
+
+## Project Information
+
+GitHub User:
+
+NovaMindLab
+
+Repository:
+
+NovaMindLab.github.io
+
+Website:
+
+https://novamindlab.github.io
+
+Framework:
+
+* Vue 3
+* Vite
+* TypeScript
+* TailwindCSS
+* Vue Router
+* Pinia
+
+---
+
+## Your Responsibilities
+
+Automatically inspect the entire project and complete every missing configuration.
+
+### Step 1
+
+Verify the project structure.
+
+Required files:
+
+* package.json
+* vite.config.ts
+* src/
+* public/
+
+If any are missing, generate them.
+
+---
+
+### Step 2
+
+Configure Vite correctly.
+
+Since this repository is the GitHub User Site (NovaMindLab.github.io), ensure:
+
+```ts
+base: "/"
+```
+
+Do NOT use:
+
+```ts
+base: "/AIShare-Grabber/"
+```
+
+---
+
+### Step 3
+
+Verify package.json.
+
+Ensure scripts are:
+
+```json
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+```
+
+Automatically fix if incorrect.
+
+---
+
+### Step 4
+
+Verify Vue Router.
+
+If Vue Router uses History Mode, ensure it is correctly configured for GitHub Pages.
+
+If additional handling is required, automatically implement it.
+
+---
+
+### Step 5
+
+Generate a production-ready GitHub Actions workflow.
+
+Create:
+
+.github/workflows/deploy.yml
+
+Requirements:
+
+* Trigger on push to main
+* Node.js 22
+* npm install
+* npm run build
+* Upload dist
+* Deploy using official GitHub Pages Actions
+* No deprecated Actions
+* Production ready
+
+---
+
+### Step 6
+
+Generate a modern .gitignore.
+
+Include:
+
+node_modules
+
+dist
+
+.vscode
+
+.idea
+
+.DS_Store
+
+*.log
+
+coverage
+
+---
+
+### Step 7
+
+Generate README.md.
+
+Include:
+
+* Project introduction
+* Development
+* Build
+* Deployment
+* GitHub Pages URL
+* License
+
+---
+
+### Step 8
+
+Initialize Git if necessary.
+
+Execute:
+
+git init
+
+git add .
+
+git commit -m "Initial commit"
+
+---
+
+### Step 9
+
+Configure the remote repository.
+
+Origin should be:
+
+https://github.com/NovaMindLab/NovaMindLab.github.io.git
+
+If origin already exists, update it safely.
+
+---
+
+### Step 10
+
+Push the project.
+
+Execute:
+
+git push -u origin main
+
+---
+
+### Step 11
+
+Verify GitHub Pages.
+
+If GitHub Pages is not configured, explain exactly how to enable it.
+
+The deployment target must be:
+
+https://novamindlab.github.io
+
+---
+
+### Step 12
+
+Validate deployment.
+
+Check:
+
+✓ Workflow completed successfully
+
+✓ Build completed successfully
+
+✓ dist uploaded
+
+✓ GitHub Pages published
+
+✓ Website accessible
+
+If any step fails:
+
+* Analyze logs
+* Explain the cause
+* Automatically fix the issue
+* Retry deployment
+
+Repeat until deployment succeeds.
+
+---
+
+## Code Quality Requirements
+
+* Vue 3 Composition API
+* TypeScript
+* Production-ready
+* Clean architecture
+* Reusable components
+* Latest GitHub Actions
+* Security best practices
+* Modern CI/CD
+* No deprecated configuration
+
+---
+
+## Goal
+
+The repository should support automatic deployment.
+
+After the initial setup, the only command required for future releases should be:
+
+git add .
+
+git commit -m "update"
+
+git push
+
+GitHub Actions should automatically:
+
+* Build the Vue application
+* Deploy to GitHub Pages
+* Publish the latest website
+
+without any additional manual steps.
+
+If you detect any issue that would prevent successful deployment, fix it automatically before continuing.

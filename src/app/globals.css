@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-text-secondary: var(--text-secondary);
+  --color-card-bg: var(--card-bg);
+  --color-glow-color: var(--glow-color);
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --animate-glow: glow 8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+  
+  @keyframes glow {
+    0%, 100% { opacity: 0.3; filter: blur(40px) brightness(1); }
+    50% { opacity: 0.6; filter: blur(60px) brightness(1.2); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+}
+
+:root {
+  /* Default Dark Mode colors */
+  --background: #050816;
+  --foreground: #f9fafb;
+  --surface: #111827;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --accent: #8b5cf6;
+  --text-secondary: #9ca3af;
+  --card-bg: rgba(17, 24, 39, 0.45);
+  --glow-color: rgba(139, 92, 246, 0.15);
+  
+  color-scheme: dark;
+}
+
+:root.light {
+  /* Optional Light Mode colors */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-border: rgba(15, 23, 42, 0.08);
+  --primary: #2563eb;
+  --accent: #7c3aed;
+  --text-secondary: #64748b;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --glow-color: rgba(124, 58, 237, 0.06);
+  
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+}
+
+.glass-navbar {
+  background: rgba(5, 8, 22, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.light .glass-navbar {
+  background: rgba(248, 250, 252, 0.7);
+}
+
+/* Grid overlay background */
+.grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(156, 163, 175, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(156, 163, 175, 0.03) 1px, transparent 1px);
+}
+
+.light .grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
